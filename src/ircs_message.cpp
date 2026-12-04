@@ -220,6 +220,11 @@ ProcessStatus ProcessTcpStream(EventLoopContext *context, char *buf, Client *cli
     (void)context;
     std::string line;
 
+	if (context->clients.size() > kMaxConnections)
+	{
+		QueueRawReply(client, "ERROR :Closing Link: " + client->user_name + "@" + client->host_name + " (Server is full)");
+        return msg::kCloseConnection;
+	}
     MessageBufferAppend(client->message_buffer, buf, buflen);
     if (MessageBufferOverflow(client->message_buffer) == true) {
         MessageBufferClear(client->message_buffer);

@@ -40,7 +40,6 @@ struct EventLoopContext {
 struct EventLoop {
     int epfd;
     int listenfd;
-    int maxfds;                             // amount of file descriptors currently registered
     FileEvent events[kMaxConnections + 1];  // +1 to say the server is full to the last connection
     EventLoopContext context;
 };
