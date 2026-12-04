@@ -965,13 +965,6 @@ msg::ProcessStatus DispatchCommand(EventLoopContext *context, Client *client, ms
         QueueNumericReply(client, kErrUnknownCommand, message.command + " :Unknown command");
         return msg::kOk;
     }
-
-	// if (context->clients.size() > kMaxConnections)
-	// {
-	// 	QueueRawReply(client, "ERROR :Closing Link: " + client->user_name + "@" + client->host_name + " (Server is full)");
-    //     return msg::kCloseConnection;
-	// }
-
     Logger(log::kDebug, "", "executing command %s...", message.command.c_str());
     CommandStatus status = cmd->handler(cmd, context, client, message);
 
