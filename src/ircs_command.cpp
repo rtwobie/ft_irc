@@ -546,6 +546,7 @@ CommandStatus HandlePart(const CommandEntry *command, EventLoopContext *context,
         if (!IsOnChannel(*channel, client->nick_name)) {
             QueueNumericReply(client, kErrNotOnChannel,
                               "#" + channel_name + " :You're not on that channel");
+            continue;
         }
 
         std::string reply = UserPrefix(client) + " " + command->name + " #" + channel->name;
