@@ -31,7 +31,7 @@ struct EventLoopContext {
     char *password;
     std::string version;
     std::string creation_date;
-    std::string host_name;
+    std::string server_name;
     std::map<int, Client *> clients;
     std::map<std::string, Channel *> channels;
     std::vector<int> pending_writes;

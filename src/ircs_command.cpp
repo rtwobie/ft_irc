@@ -28,14 +28,14 @@ void SendWelcome(Client *client, EventLoopContext *context)
     QueueNumericReply(client, kRplWelcome, rpl_welcome);
 
     const std::string rpl_yourhost =
-        ":Your host is " + context->host_name + ", running version " + context->version;
+        ":Your host is " + context->server_name + ", running version " + context->version;
     QueueNumericReply(client, kRplYourHost, rpl_yourhost);
 
     const std::string rpl_created = "This server was created " + context->creation_date;
     QueueNumericReply(client, kRplCreated, rpl_created);
 
     // '-' as don't support any user modes
-    const std::string rpl_myinfo = context->host_name + " " + context->version + " - itkol";
+    const std::string rpl_myinfo = context->server_name + " " + context->version + " - itkol";
     QueueNumericReply(client, kRplMyInfo, rpl_myinfo);
 }
 
@@ -291,17 +291,17 @@ CommandStatus HandlePing(const CommandEntry *command, EventLoopContext *context,
     }
 
     for (int i = 0; i < message.param_count && i < command->max_params; i++) {
-        if (IsLocalHost(message.parameters[i]) && IsLocalHost(context->host_name)) {
+        if (IsLocalHost(message.parameters[i]) && IsLocalHost(context->server_name)) {
             continue;
         }
-        if (message.parameters[i] != context->host_name) {
+        if (message.parameters[i] != context->server_name) {
             reply = message.parameters[i] + " :No such server";
             QueueNumericReply(client, kErrNoSuchServer, reply);
             return kContinue;
         }
     }
 
-    reply = ":" + context->host_name + " PONG " + context->host_name;
+    reply = ":" + context->server_name + " PONG " + context->server_name;
     QueueRawReply(client, reply);
 
     return kContinue;
