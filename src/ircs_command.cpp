@@ -1,6 +1,7 @@
 #include "ircs_command.h"
 
 #include <stdlib.h>
+#include <unistd.h>
 
 #include <sstream>
 #include <vector>
@@ -178,11 +179,21 @@ CommandStatus HandleUser(const CommandEntry *command, EventLoopContext *context,
     }
 
     std::string user_name = message.parameters[0];
-    const std::string real_name = message.parameters[3];
 
     if (user_name.length() > 10) {
         user_name = user_name.substr(0, 10);
     }
+
+    char hostbuf[256];
+    if (gethostname(hostbuf, sizeof(hostbuf)) == 0) {
+        hostbuf[sizeof(hostbuf) - 1] = '\0';
+        client->host_name = hostbuf;
+    } else {
+        client->host_name = "localhost";
+    }
+
+    client->real_name = message.parameters[3];
+    client->user_name = user_name;
 
     if (context->password && !client->pass_accepted) {
         QueueNumericReply(client, kErrPasswdMismatch, ":Password incorrect");
@@ -190,19 +201,12 @@ CommandStatus HandleUser(const CommandEntry *command, EventLoopContext *context,
     }
 
     if (client->state == kClientHasNick && client->state != kClientRegistered) {
-        client->user_name = user_name;
-        client->host_name = "localhost";  // TO DO: change the hostname
-        client->real_name = real_name;
         client->state = kClientRegistered;
         SendWelcome(client, context);
         return kContinue;
     } else if (client->state == kClientConnected) {
         client->state = kClientHasUser;
     }
-
-    client->user_name = user_name;
-    client->host_name = "localhost";  // TO DO: change the hostname
-    client->real_name = real_name;
 
     return kContinue;
 }
