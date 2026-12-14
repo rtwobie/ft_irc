@@ -63,7 +63,8 @@ void OnClientRead(EventLoop *event_loop, int fd, void *data, int mask)
         for (size_t i = 0; i < pending_writes.size(); i++) {
             Client *other = context->clients[pending_writes[i]];
             if (!other->writebuf.empty() && !(mask & kOnWritable)) {
-                if (CreateFileEvent(event_loop, other->fd, kOnWritable, OnClientWrite, other) == -1) {
+                if (CreateFileEvent(event_loop, other->fd, kOnWritable, OnClientWrite, other) ==
+                    -1) {
                     CloseConnection(event_loop, other->fd, other);
                 }
             }
@@ -97,7 +98,8 @@ void OnClientWrite(EventLoop *event_loop, int fd, void *data, int mask)
         return;
     }
 
-    Logger(log::kDebug, "", "sending: %s", std::string(client->writebuf, client->write_pos, bytes_sent).c_str());
+    Logger(log::kDebug, "", "sending: %s",
+           std::string(client->writebuf, client->write_pos, bytes_sent).c_str());
     client->write_pos += bytes_sent;
     if (client->write_pos == client->writebuf.length()) {
         client->writebuf.clear();

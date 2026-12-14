@@ -220,11 +220,11 @@ ProcessStatus ProcessTcpStream(EventLoopContext *context, char *buf, Client *cli
     (void)context;
     std::string line;
 
-	if (context->clients.size() > kMaxConnections)
-	{
-		QueueRawReply(client, "ERROR :Closing Link: " + client->user_name + "@" + client->host_name + " (Server is full)");
+    if (context->clients.size() > kMaxConnections) {
+        QueueRawReply(client, "ERROR :Closing Link: " + client->user_name + "@" +
+                                  client->host_name + " (Server is full)");
         return msg::kCloseConnection;
-	}
+    }
     MessageBufferAppend(client->message_buffer, buf, buflen);
     if (MessageBufferOverflow(client->message_buffer) == true) {
         MessageBufferClear(client->message_buffer);
@@ -233,8 +233,8 @@ ProcessStatus ProcessTcpStream(EventLoopContext *context, char *buf, Client *cli
 
     while (MessageBufferNext(client->message_buffer, line) == kOk) {
         if (ParseMessage(line, client->message) == -1) {
-            std::string message =
-                ":" + context->server_name + " ERROR " + client->nick_name + " :Bad Message framing";
+            std::string message = ":" + context->server_name + " ERROR " + client->nick_name +
+                                  " :Bad Message framing";
             QueueRawReply(client, message);
             return kProtocolError;
         }

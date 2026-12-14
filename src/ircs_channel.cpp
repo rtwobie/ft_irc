@@ -287,7 +287,8 @@ bool IsOnChannel(const Channel &channel, const std::string &nick)
     return true;
 }
 
-bool ClientHasInvite(Channel &channel, const std::string &nick) {
+bool ClientHasInvite(Channel &channel, const std::string &nick)
+{
     if (channel.invited.find(nick) == channel.invited.end()) {
         return false;
     }
@@ -341,7 +342,7 @@ void RemoveMemberFromChannel(Channel &channel, Client *client)
     Logger(log::kInfo, "", "#%s: %s has been removed", channel.name.c_str(),
            client->nick_name.c_str());
     channel.members.erase(client->nick_name);
-    channel.invited.erase(client->nick_name); // just in case it has not been deleted before
+    channel.invited.erase(client->nick_name);  // just in case it has not been deleted before
     client->channels.erase(channel.name);
 }
 

@@ -6,7 +6,6 @@
 // Extended text colors (256 colors)
 #define IRCS_LOG_EXTENDED_TEXT(x) "\x1b[38;5;" #x "m"
 
-
 namespace ircs {
 namespace log {
 

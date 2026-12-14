@@ -15,9 +15,9 @@
 #include <iostream>
 
 #include "ircs_event_loop.h"
-#include "ircs_signal.h"
 #include "ircs_listener.h"
 #include "ircs_logger.h"
+#include "ircs_signal.h"
 
 std::string getCreationDate()
 {
@@ -80,7 +80,6 @@ int main(int argc, char **argv)
     if (CreateFileEvent(&el, listenfd, ircs::kOnReadable, ircs::OnListenerRead, NULL) == -1) {
         return 1;
     }
-
 
     struct sigaction sa;
     memset(&sa, 0, sizeof(sa));
