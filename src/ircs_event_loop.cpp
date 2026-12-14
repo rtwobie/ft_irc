@@ -37,6 +37,21 @@ void CloseConnection(EventLoop *event_loop, int fd, void *data)
 
     EpollDelEvent(event_loop, fd, kOnReadable | kOnWritable);
     close(fd);
+
+    for (std::map<std::string, Channel *>::iterator it = client->channels.begin();
+         it != client->channels.end();) {
+        Channel *channel = it->second;
+
+        // Iterate first so it doesn't get invalidated
+        ++it;
+
+        RemoveMemberFromChannel(*channel, client);
+        if (channel->members.empty()) {
+            Logger(log::kDebug, "", "#%s is empty, closing channel...", channel->name.c_str());
+            DeleteChannel(event_loop->context.channels, channel);
+        }
+    }
+
     event_loop->context.clients.erase(fd);
     event_loop->events[fd] = FileEvent();
     SetFileEventState(event_loop->events[fd], kFileEventClosed);  // For clarity, but redundant
