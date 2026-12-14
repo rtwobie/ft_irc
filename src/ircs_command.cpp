@@ -161,6 +161,22 @@ CommandStatus HandleNick(const CommandEntry *command, EventLoopContext *context,
         QueueCommonChannelsMessage(context, client, reply, true);
     }
 
+    for (std::map<std::string, Channel *>::iterator cit = client->channels.begin();
+         cit != client->channels.end(); ++cit) {
+        Channel &channel = *cit->second;
+        std::map<std::string, Client *>::iterator it = channel.members.find(client->nick_name);
+        if (it != channel.members.end()) {
+            Client *m = it->second;
+            channel.members.erase(it);
+            channel.members[nick_name] = m;
+        }
+        std::map<std::string, Client *>::iterator oit = channel.operators.find(client->nick_name);
+        if (oit != channel.operators.end()) {
+            Client *o = oit->second;
+            channel.operators.erase(oit);
+            channel.operators[nick_name] = o;
+        }
+    }
     client->nick_name = nick_name;
 
     return kContinue;
