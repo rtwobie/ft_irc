@@ -94,8 +94,8 @@ TEST_APP_OBJ := $(addprefix $(TEST_OBJDIR)/, $(TEST_APP_OBJ))
 TEST_SRC := test_main.cpp \
 			test_ircs_client.cpp \
 			test_ircs_event_loop.cpp \
-			test_ircs_message.cpp \
-			test_ircs_client_init.cpp
+			test_ircs_message.cpp
+			# test_ircs_client_init.cpp was removed with the dead code it tested (f157490)
 			# test_ircs_command.cpp
 
 # ===========================================
