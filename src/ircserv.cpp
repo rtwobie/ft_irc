@@ -71,7 +71,7 @@ int main(int argc, char **argv)
     el.epfd = epfd;
     el.listenfd = listenfd;
 
-    el.context.host_name = kServerName;
+    el.context.server_name = kServerName;
     el.context.version = kServerVersion;
     el.context.port = static_cast<int>(port);
     el.context.password = (argc == 2 || argv[2] == NULL || argv[2][0] == '\0') ? NULL : argv[2];
