@@ -12,7 +12,7 @@ struct Client;
 
 const int kDefaultMaxMembers = 10;
 const int kMaxChannelNameSize = 50;
-const int kMaxJoinedChannels = 2;  // NOTE: 2 for now; makes testing easier
+const int kMaxJoinedChannels = 42;
 
 const char kChanModeInviteOnlyIdentifier = 'i';
 const char kChanModeTopicIdentifier = 't';
