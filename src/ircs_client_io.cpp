@@ -82,7 +82,7 @@ void QueueNumericReply(Client *client, int numeric, const std::string &message)
 
     std::ostringstream oss;
 
-    oss << ":localhost ";
+    oss << ":" << kServerName << " ";
 
     oss << std::setfill('0') << std::setw(3) << numeric;
 
