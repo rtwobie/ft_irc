@@ -16,6 +16,8 @@ Client *NewClient(int fd, char *ip)
 
     c->fd = fd;
     c->ip = ip;
+    c->user_name = "*";
+    c->host_name = "localhost";
     c->message_buffer = msg::MessageBuffer();
     c->writebuf.reserve(msg::kMaxMsgSize);
     c->write_pos = 0;
